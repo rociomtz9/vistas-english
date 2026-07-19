@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+
+# Entorno y secretos (nunca versionar)
+.env*
+supabase/secrets.local.env
+
+# Contenido del curso (material editorial de terceros, no se publica)
+src/data/*.json
+!src/data/.gitkeep
+
+# Configuración local de herramientas
+.claude/
+.vercel
