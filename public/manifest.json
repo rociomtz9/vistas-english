@@ -10,13 +10,18 @@
   "lang": "es",
   "icons": [
     {
-      "src": "/icons/icon-192.png",
-      "sizes": "192x192",
+      "src": "/icons/vistas-icon-256.png",
+      "sizes": "256x256",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "/icons/vistas-icon-512.png",
       "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/vistas-icon-1024.png",
+      "sizes": "1024x1024",
       "type": "image/png"
     }
   ]

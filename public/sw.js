@@ -19,8 +19,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title ?? 'Vistas', {
       body: data.body ?? '¿Hoy practicas?',
-      icon: '/icons/icon-192.png',
-      badge: '/icons/icon-192.png',
+      icon: '/icons/vistas-icon-256.png',
+      badge: '/icons/vistas-icon-256.png',
       lang: 'es',
       data: { url: data.url ?? '/' },
     })
