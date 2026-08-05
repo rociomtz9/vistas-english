@@ -38,6 +38,7 @@ export default function LessonPage() {
   const [selected, setSelected] = useState(null)
   const [answered, setAnswered] = useState(false)
   const [correctCount, setCorrectCount] = useState(0)
+  const [mistakes, setMistakes] = useState([])
   const [finished, setFinished] = useState(false)
 
   if (!lesson) {
@@ -50,7 +51,12 @@ export default function LessonPage() {
 
   const handleContinue = () => {
     if (selected === null) return
-    if (selected === question.correct) setCorrectCount((c) => c + 1)
+    if (selected === question.correct) {
+      setCorrectCount((c) => c + 1)
+    } else {
+      // Se guarda el fallo para repasarlo al final de la lección.
+      setMistakes((m) => [...m, { question, selectedIndex: selected }])
+    }
     setAnswered(true)
   }
 
@@ -59,6 +65,7 @@ export default function LessonPage() {
     setSelected(null)
     setAnswered(false)
     setCorrectCount(0)
+    setMistakes([])
     setFinished(false)
   }
 
@@ -98,6 +105,7 @@ export default function LessonPage() {
         completedCount={completedCount}
         totalLessons={unit.lessons.length}
         learned={lesson.vocabulary.slice(0, 3)}
+        mistakes={mistakes}
         hasNextLesson={!!next}
         onOpenFlashcards={() => navigate(`/flashcards/${lesson.id}`)}
         onNextLesson={() => {

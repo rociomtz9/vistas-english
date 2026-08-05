@@ -15,6 +15,7 @@ export default function LessonSummary({
   completedCount,
   totalLessons,
   learned,
+  mistakes = [],
   hasNextLesson,
   onOpenFlashcards,
   onNextLesson,
@@ -93,6 +94,19 @@ export default function LessonSummary({
           </div>
         </Card>
 
+        {mistakes.length > 0 && (
+          <Card className="mt-3.5 w-full text-left">
+            <div className="mb-3 font-poppins text-[11px] font-bold tracking-[1.5px] text-muted-4">
+              REPASA LO QUE FALLASTE
+            </div>
+            <div className="flex flex-col gap-2.5">
+              {mistakes.map((m, i) => (
+                <MistakeRow key={i} mistake={m} />
+              ))}
+            </div>
+          </Card>
+        )}
+
         {passed && learned.length > 0 && (
           <Card className="mt-3.5 w-full text-left">
             <div className="mb-[11px] font-poppins text-[11px] font-bold tracking-[1.5px] text-muted-4">
@@ -124,6 +138,29 @@ export default function LessonSummary({
           <Button onClick={onRetry}>Repetir lección</Button>
         )}
         <TextButton onClick={onBackToMap}>Volver al mapa</TextButton>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Una fila de repaso: el enunciado (palabra o diálogo con hueco), la
+ * respuesta elegida (coral) y la correcta (verde).
+ */
+function MistakeRow({ mistake }) {
+  const { question, selectedIndex } = mistake
+  const prompt = question.type === 'vocab' ? question.word : question.text
+  const yours = question.options[selectedIndex]
+  const right = question.options[question.correct]
+
+  return (
+    <div className="rounded-xl border border-line bg-[#FAFAFA] px-3.5 py-2.5">
+      <div className="text-[13.5px] font-extrabold text-ink">{prompt}</div>
+      <div className="mt-1.5 text-[12.5px] font-bold text-coral">
+        Marcaste: {yours}
+      </div>
+      <div className="text-[12.5px] font-bold text-mint-bright">
+        Correcta: {right}
       </div>
     </div>
   )
