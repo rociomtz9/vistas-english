@@ -1,0 +1,18 @@
+{
+  "lessons": [
+    {
+      "id": "sample-u1-1",
+      "unitId": 1,
+      "unitName": "El salón (ejemplo)",
+      "lessonNumber": 1,
+      "title": "En el salón",
+      "description": "Objetos del salón de clase.",
+      "grammar": ["Artículos: a / an"],
+      "vocabulary": ["book", "pen", "pencil", "desk", "chair", "notebook"],
+      "dialogue": {
+        "text": "A: What is this? B: It is a book. A: And that? B: It is a pen.",
+        "audioUrl": null
+      }
+    }
+  ]
+}

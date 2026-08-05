@@ -5,8 +5,23 @@ import {
   generateQuestions,
 } from '../activities'
 import vocabEs from '../../data/vocab-es.json'
-import gettingStarted from '../../data/vistas-getting-started.json'
-import unitLessons from '../../data/vistas-units.json'
+
+/*
+ * Contenido: usa los JSON reales del curso si están presentes (máquina de
+ * desarrollo); si no (clon público del repo), cae en los datos de ejemplo.
+ * Las pruebas que dependen de las 44 lecciones reales se saltan con
+ * skipIf(!hasReal), de modo que un clon corre en verde igualmente.
+ */
+const realGlob = import.meta.glob('../../data/vistas-*.json', { eager: true })
+const sampleGlob = import.meta.glob('../../data/sample/*.json', { eager: true })
+function pickJson(files, needle) {
+  const k = Object.keys(files).find((x) => x.includes(needle))
+  return k ? files[k].default ?? files[k] : null
+}
+const hasReal = !!(pickJson(realGlob, 'getting-started') && pickJson(realGlob, 'units'))
+const srcGlob = hasReal ? realGlob : sampleGlob
+const gettingStarted = pickJson(srcGlob, 'getting-started')
+const unitLessons = pickJson(srcGlob, 'units')
 
 /*
  * El generador baraja con Math.random, así que las pruebas sustituyen el
@@ -88,7 +103,7 @@ describe('integridad de los datos del curso', () => {
     expect(sinTraduccion).toEqual([])
   })
 
-  it('hay 44 lecciones y todas traen vocabulario y diálogo', () => {
+  it.skipIf(!hasReal)('hay 44 lecciones y todas traen vocabulario y diálogo', () => {
     expect(ALL_LESSONS).toHaveLength(44)
     for (const lesson of ALL_LESSONS) {
       expect(lesson.vocabulary.length).toBeGreaterThan(0)
@@ -137,7 +152,7 @@ describe('generateFlashcards', () => {
     }
   })
 
-  it('no depende del azar (mismo resultado con semillas distintas)', () => {
+  it.skipIf(!hasReal)('no depende del azar (mismo resultado con semillas distintas)', () => {
     const lesson = ALL_LESSONS.find((l) => l.id === 'gs-3')
     seedRandom(1)
     const a = generateFlashcards(lesson)
@@ -242,7 +257,7 @@ describe('generateQuestions — invariantes en las 44 lecciones', () => {
   })
 })
 
-describe('determinismo', () => {
+describe.skipIf(!hasReal)('determinismo', () => {
   const lesson = () => ALL_LESSONS.find((l) => l.id === 'gs-9')
 
   it('la misma semilla produce exactamente las mismas preguntas', () => {

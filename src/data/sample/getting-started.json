@@ -1,0 +1,32 @@
+{
+  "lessons": [
+    {
+      "id": "sample-gs-1",
+      "unitId": 0,
+      "unitName": "Saludos (ejemplo)",
+      "lessonNumber": 1,
+      "title": "Hola y adiós",
+      "description": "Saludos y despedidas básicas.",
+      "grammar": ["Saludos y despedidas"],
+      "vocabulary": ["hello", "hi", "good morning", "good afternoon", "goodbye", "bye"],
+      "dialogue": {
+        "text": "A: Hello! Good morning. B: Hi! Good afternoon. A: Goodbye! B: Bye!",
+        "audioUrl": null
+      }
+    },
+    {
+      "id": "sample-gs-2",
+      "unitId": 0,
+      "unitName": "Saludos (ejemplo)",
+      "lessonNumber": 2,
+      "title": "¿Cómo te llamas?",
+      "description": "Presentarse.",
+      "grammar": ["Verbo to be: my/your name is"],
+      "vocabulary": ["name", "teacher", "student", "friend", "nice to meet you"],
+      "dialogue": {
+        "text": "A: What is your name? B: My name is Ana. A: Nice to meet you. B: Nice to meet you too.",
+        "audioUrl": null
+      }
+    }
+  ]
+}

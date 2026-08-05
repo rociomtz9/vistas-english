@@ -1,0 +1,20 @@
+{
+  "course": {
+    "title": "Vistas (datos de ejemplo)",
+    "level": "Muestra"
+  },
+  "units": [
+    {
+      "unitId": 0,
+      "name": "Saludos (ejemplo)",
+      "description": "Contenido de muestra para que el repositorio compile sin el material del curso.",
+      "lessons": ["sample-gs-1", "sample-gs-2"]
+    },
+    {
+      "unitId": 1,
+      "name": "El salón (ejemplo)",
+      "description": "Contenido de muestra.",
+      "lessons": ["sample-u1-1"]
+    }
+  ]
+}
