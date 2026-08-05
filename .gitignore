@@ -6,9 +6,11 @@ dist/
 .env*
 supabase/secrets.local.env
 
-# Contenido del curso (material editorial de terceros, no se publica)
+# Contenido del curso (material editorial de terceros, no se publica).
+# vocab-es.json es la excepción: diccionario EN→ES de elaboración propia.
 src/data/*.json
 !src/data/.gitkeep
+!src/data/vocab-es.json
 
 # Configuración local de herramientas
 .claude/

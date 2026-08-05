@@ -55,8 +55,11 @@ supabase/       # esquema SQL y Edge Function send-reminders
 public/         # manifest PWA y service worker (sw.js)
 ```
 
-> **Nota:** los JSON con el contenido del curso (`src/data/*.json`) no se
-> incluyen en el repositorio; el código espera esos archivos para compilar.
+> **Nota:** los JSON con el **contenido del curso**
+> (`vistas-lessons-index.json`, `vistas-getting-started.json`,
+> `vistas-units.json`) no se versionan por ser material editorial de
+> terceros; el código los espera para compilar. El diccionario
+> `vocab-es.json` **sí** se versiona, porque es de elaboración propia.
 > Consulta *Notas educativas* más abajo.
 
 ## Cómo se generan las actividades
